@@ -29,7 +29,7 @@
 <div class="modal" id="comments"><div class="modal-card"><div class="modal-head"><strong>Comments</strong><button class="icon" id="closeComments">✕</button></div><div id="commentList"><div class="comment-row"><b>@creatorfan</b><br><span class="muted">This is amazing! ✨</span></div><div class="comment-row"><b>@skywatcher</b><br><span class="muted">Love this video.</span></div></div><form class="comment-form" id="commentForm"><input placeholder="Add a comment…" aria-label="Add a comment"><button>Post</button></form></div></div>
 </div>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],feed=$('#feed'),clips=$$('.clip'),toast=$('#toast');let sound=true,started=false,toastTimer;
+const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)],feed=$('#feed'),toast=$('#toast');let clips=$('.clip');let sound=true,started=false,toastTimer;
 function note(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
 function pauseOthers(keep){clips.forEach(c=>{if(c!==keep)c.querySelector('video').pause()})}
 function playCurrent(){if(!started||!$('#home').classList.contains('active'))return;let best=clips.reduce((a,c)=>{let r=c.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-innerHeight/2);return !a||d<a.d?{c,d}:a},null)?.c;if(best){pauseOthers(best);let v=best.querySelector('video');v.muted=!sound;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}}
